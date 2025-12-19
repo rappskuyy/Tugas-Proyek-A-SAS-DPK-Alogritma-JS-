@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TUGAS PROYEK A</title>
+</head>
+<body>
+
+<script>
+let jumlahPembeli = parseInt(prompt("Masukkan jumlah pembeli:"));
+let hargaBuku = 5000;
+let totalPendapatan = 0;
+
+for (let i = 1; i <= jumlahPembeli; i++) {
+    console.log(`\n=== PEMBELI KE-${i} ===`);
+
+let jumlahBuku = parseInt(
+    prompt(`Pembeli ke-${i}: Masukkan jumlah buku yang dibeli:`)
+  );
+
+let totalHarga = jumlahBuku * hargaBuku;
+let totalDiskon = 0;
+
+    
+ if (jumlahBuku > 200) {
+let diskonceratus = 100 * hargaBuku * 0.07;
+let diskonduaratcus = 100 * hargaBuku * 0.17;
+let sisaBuku = jumlahBuku - 200;
+let diskonSisa = sisaBuku * hargaBuku * 0.27;
+
+totalDiskon = diskonceratus + diskonduaratcus + diskonSisa;
+
+} 
+else if (jumlahBuku > 100) {
+let diskon100Pertama = 100 * hargaBuku * 0.07;
+let sisaBuku = jumlahBuku - 100;
+let diskonSisa = sisaBuku * hargaBuku * 0.17;
+totalDiskon = diskon100Pertama + diskonSisa;
+
+} else {
+console.log("Tidak mendapat diskon");
+}
+
+let totalBayar = totalHarga - totalDiskon;
+totalPendapatan += totalBayar;
+
+console.log(`Total Harga: ${totalHarga}`);
+console.log(`Total Diskon: ${totalDiskon}`);
+console.log(`Total Bayar : ${totalBayar}`);
+}
+
+console.log("\n=== REKAPAN AKHIR ===");
+console.log(`Total Pendapatan  : Rp ${totalPendapatan}`);
+console.log(`Rata-rata Pembeli : Rp ${totalPendapatan / jumlahPembeli}`);
+</script>
+</body>
+</html>
